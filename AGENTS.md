@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FaceAttend architecture
+- Keep protected staff pages under `_authenticated` and enforce permissions with database RLS; navigation guards alone are not authorization.
+- Store staff attributes in `profiles` and permissions in `user_roles`; only a verified owner-approved bootstrap identity receives the initial administrator role.
+- Use shared TanStack Query options in `src/lib/data.ts` for live records and invalidate `faceattend` after writes so all dashboard metrics stay consistent.
+- Run face-api only from browser event handlers, with model weight assets on the CDN; never generate simulated recognition results.
+- Use `mark_attendance` to assign the campus date and timestamp, backed by student/day uniqueness, to prevent duplicate check-ins.
+- Keep student photos in private storage and display signed URLs; biometric descriptors and personal data require an approved staff role.
+- Keep calculations and export escaping in `src/lib/attendance.ts` with focused tests; report percentages use recorded session dates since student registration.

@@ -1,0 +1,7 @@
+import type { ReactNode } from 'react';
+import { AlertCircle, Inbox, X } from 'lucide-react';
+export function Empty({ title = 'No records yet', description = 'Your records will appear here once you get started.' }: {title?:string;description?:string}) { return <div className="empty"><span className="empty-icon"><Inbox size={25}/></span><strong>{title}</strong><p>{description}</p></div>; }
+export function PageTitle({ title, description, children }: {title:string;description:string;children?:ReactNode}) { return <div className="page-title"><div><h1>{title}</h1><p>{description}</p></div><div className="page-actions">{children}</div></div>; }
+export function Modal({ title, onClose, children }: {title:string;onClose:()=>void;children:ReactNode}) { return <div className="modal-backdrop" onClick={onClose}><section role="dialog" aria-modal="true" aria-label={title} className="modal" onClick={e=>e.stopPropagation()}><div className="card-heading"><h2>{title}</h2><button className="icon-button" aria-label="Close dialog" onClick={onClose}><X size={20}/></button></div>{children}</section></div>; }
+export function Loading() { return <div className="loading"><span className="spinner"/>Loading your campus…</div>; }
+export function PageError({ error }: {error:unknown}) { return <div className="empty"><AlertCircle/><h2>Unable to load your records</h2><p>{error instanceof Error ? error.message : 'Please try again.'}</p><button className="btn primary" onClick={()=>window.location.reload()}>Try again</button></div>; }

@@ -1,0 +1,3 @@
+CREATE FUNCTION public.bootstrap_verified_admin() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF lower(new.email)='ayushsingh43723@gmail.com' AND new.email_confirmed_at IS NOT NULL THEN INSERT INTO public.user_roles(user_id,role) VALUES(new.id,'admin') ON CONFLICT(user_id,role) DO NOTHING; END IF; RETURN new; END $$;
+CREATE TRIGGER verified_admin_on_confirmation AFTER UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION public.bootstrap_verified_admin();
+CREATE TRIGGER verified_admin_on_insert AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.bootstrap_verified_admin();

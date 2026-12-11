@@ -1,0 +1,6 @@
+import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { type Student, markAttendance } from '@/lib/data';
+import { Modal } from './common';
+export function ManualAttendance({students,onClose}:{students:Student[];onClose:()=>void}){const [student,setStudent]=useState('');const client=useQueryClient();const save=useMutation({mutationFn:()=>markAttendance(student,'manual'),onSuccess:()=>{client.invalidateQueries({queryKey:['faceattend']});toast.success('Attendance marked successfully.');onClose();},onError:e=>toast.error(e.message)});return <Modal title="Mark attendance manually" onClose={onClose}><form onSubmit={e=>{e.preventDefault();save.mutate();}}><label>Student<select required value={student} onChange={e=>setStudent(e.target.value)}><option value="">Select a student</option>{students.map(s=><option key={s.id} value={s.id}>{s.full_name} · {s.roll_number}</option>)}</select></label><p className="form-note" style={{marginTop:15}}>Marks this student as present for today. Students can only be checked in once per day.</p><div className="form-actions"><button type="button" className="btn" onClick={onClose}>Cancel</button><button className="btn primary" disabled={!student||save.isPending}>{save.isPending?'Saving…':'Mark present'}</button></div></form></Modal>;}

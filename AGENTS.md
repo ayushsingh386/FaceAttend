@@ -35,6 +35,7 @@ use the editor.
 - Keep `has_role` caller-scoped: only administrators may inspect another user's roles, matching role-table read permissions; regression tests execute the migration in isolated PostgreSQL.
 - Use shared TanStack Query options in `src/lib/data.ts` for live records and invalidate `faceattend` after writes so all dashboard metrics stay consistent.
 - Run face-api only from browser event handlers, with model weight assets on the CDN; never generate simulated recognition results.
+- Initialize face-api's bundled TensorFlow backend before decoding model weights; prefer WebGL and fall back to CPU so devices without graphics acceleration do not require missing WASM files.
 - Use `mark_attendance` to assign the campus date and timestamp, backed by student/day uniqueness, to prevent duplicate check-ins.
 - Keep student photos in private storage and display signed URLs; biometric descriptors and personal data require an approved staff role.
 - Keep calculations and export escaping in `src/lib/attendance.ts` with focused tests; report percentages use recorded session dates since student registration.

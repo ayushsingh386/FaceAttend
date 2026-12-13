@@ -32,6 +32,7 @@ use the editor.
 ## FaceAttend architecture
 - Keep protected staff pages under `_authenticated` and enforce permissions with database RLS; navigation guards alone are not authorization.
 - Store staff attributes in `profiles` and permissions in `user_roles`; only a verified owner-approved bootstrap identity receives the initial administrator role.
+- Keep `has_role` caller-scoped: only administrators may inspect another user's roles, matching role-table read permissions; regression tests execute the migration in isolated PostgreSQL.
 - Use shared TanStack Query options in `src/lib/data.ts` for live records and invalidate `faceattend` after writes so all dashboard metrics stay consistent.
 - Run face-api only from browser event handlers, with model weight assets on the CDN; never generate simulated recognition results.
 - Use `mark_attendance` to assign the campus date and timestamp, backed by student/day uniqueness, to prevent duplicate check-ins.
